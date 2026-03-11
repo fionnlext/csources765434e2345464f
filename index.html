@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Portal</title>
+    <style>
+        body { font-family: sans-serif; background: #1a1a1a; color: white; padding: 20px; }
+        button { margin: 5px; padding: 10px; cursor: pointer; background: #333; color: white; border: 1px solid #555; border-radius: 4px; }
+        button:hover { background: #444; }
+        .content-box { margin-top: 20px; border-top: 1px solid #444; padding-top: 20px; }
+        video { border-radius: 8px; background: black; }
+    </style>
+</head>
+<body>
+
+    <button onclick="showPage('video-menu')">Videos</button>
+    <button onclick="showPage('reading-menu')">Reading</button>
+
+    <div id="display-area" class="content-box">
+        <p>Select a category.</p>
+    </div>
+
+    <script>
+        const display = document.getElementById('display-area');
+
+        function showPage(type, id = null) {
+            display.innerHTML = ""; 
+
+            switch(type) {
+                // --- MAIN VIDEO MENU ---
+                case 'video-menu':
+                    display.innerHTML = `
+                        <h2>Video Categories</h2>
+                        <button onclick="showPage('mr-robot-menu')">Mr. Robot (Folder)</button>
+                        <button onclick="showPage('play-vid', 'videos/random-clip.mp4')">other</button>
+                    `;
+                    break;
+
+                // --- MR ROBOT SUB-MENU ---
+                case 'mr-robot-menu':
+                    display.innerHTML = `
+                        <button onclick="showPage('video-menu')">← Back</button>
+                        <h2>Mr. Robot Collection</h2>
+                        <button onclick="showPage('play-vid', 'videos/mrrobot/mrrobotS1E2.mp4')">S1 E2</button>
+                        <button onclick="showPage('play-vid', 'videos/mrrobot/mrrobotS1E5.mp4')">S1 E5</button>
+                        <button onclick="showPage('play-vid', 'videos/mrrobot/mrrobotS2E4.mp4')">S2 E4</button>
+                    `;
+                    break;
+
+                // --- VIDEO PLAYER ---
+                case 'play-vid':
+                    display.innerHTML = `
+                        <button onclick="window.history.back();">← Back</button><br><br>
+                        <video id="player" controls autoplay width="100%">
+                            <source src="${id}" type="video/mp4">
+                        </video>`;
+                    display.querySelector('button').onclick = () => showPage('video-menu');
+                    break;
+
+                // --- READING LOGIC ---
+                case 'reading-menu':
+                    display.innerHTML = `
+                        <h2>Library</h2>
+                        <button onclick="showPage('read-book', '1')">Book 1</button>
+                        <button onclick="showPage('read-book', '2')">Book 2</button>
+                    `;
+                    break;
+
+                case 'read-book':
+                    let bookHTML = "";
+                    if(id === '1') {
+                        bookHTML = "<h1>Book 1</h1><p>Text here...</p><img src='reading/img1.jpg'>";
+                    } else if(id === '2') {
+                        bookHTML = "<h1>Book 2</h1><p>Text here...</p><img src='reading/img2.jpg'>";
+                    }
+                    
+                    display.innerHTML = `
+                        <button onclick="showPage('reading-menu')">← Back</button>
+                        <div style="text-align:left;">${bookHTML}</div>`;
+                    break;
+            }
+        }
+    </script>
+</body>
+</html>
